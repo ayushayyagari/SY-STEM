@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Our Chapters | SY-STEM</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+.chapter-hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(46,204,110,.1);
+  border: 1px solid rgba(46,204,110,.3);
+  border-radius: 24px;
+  padding: 6px 18px;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--green-bright);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.active-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green-neon);
+  box-shadow: 0 0 8px var(--green-neon);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.5; transform:scale(.8); } }
+
+.chapter-full-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.chapter-full-header {
+  padding: 40px 44px 36px;
+  border-bottom: 1px solid var(--card-border);
+  display: flex; align-items: flex-start; gap: 28px;
+  flex-wrap: wrap;
+}
+.chapter-big-badge {
+  width: 80px; height: 80px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+  border: 1px solid rgba(46,204,110,.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+.chapter-full-header h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.chapter-full-header .ch-sub {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--green-bright);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.chapter-full-header p {
+  font-size: .92rem;
+  color: var(--grey-light);
+  line-height: 1.65;
+  max-width: 520px;
+}
+.chapter-stats {
+  display: flex; gap: 0;
+  border-top: 1px solid var(--card-border);
+}
+.chapter-stat {
+  flex: 1;
+  padding: 24px 32px;
+  border-right: 1px solid var(--card-border);
+  text-align: center;
+}
+.chapter-stat:last-child { border-right: none; }
+.chapter-stat strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--green-neon);
+  font-family: var(--font-mono);
+  margin-bottom: 4px;
+}
+.chapter-stat span {
+  font-size: .72rem;
+  color: var(--grey-mid);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.chapter-body {
+  padding: 36px 44px;
+}
+.chapter-body .ch-section-label {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  color: var(--grey-mid);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  margin-top: 28px;
+  display: block;
+}
+.chapter-body h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.chapter-body p {
+  font-size: .9rem;
+  color: var(--grey-light);
+  line-height: 1.68;
+}
+.activity-list {
+  list-style: none;
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 12px;
+}
+.activity-list li {
+  background: rgba(46,204,110,.1);
+  border: 1px solid rgba(46,204,110,.2);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: .82rem;
+  color: var(--green-bright);
+  font-family: var(--font-mono);
+  letter-spacing: .06em;
+}
+
+.apply-chapter-card {
+  background: linear-gradient(135deg, rgba(26,92,42,.5), rgba(13,43,21,.7));
+  border: 1px solid rgba(46,204,110,.35);
+  border-radius: 16px;
+  padding: 48px 44px;
+  display: flex; align-items: center; gap: 40px;
+  flex-wrap: wrap;
+}
+.apply-chapter-card .apply-text h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.apply-chapter-card .apply-text p {
+  font-size: .92rem;
+  color: var(--grey-light);
+  line-height: 1.65;
+  max-width: 420px;
+}
+.apply-chapter-card .apply-btns {
+  display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .chapter-full-header { padding: 28px 24px; }
+  .chapter-body { padding: 24px; }
+  .chapter-stats { flex-direction: column; }
+  .chapter-stat { border-right: none; border-bottom: 1px solid var(--card-border); }
+  .chapter-stat:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<canvas id="canvas-bg"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html">SY-<span>STEM</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="elementary.html">Elementary</a></li>
+    <li><a href="chapters.html" class="active">Our Chapters</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="mission.html">Our Mission</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="exec-board.html">Exec Board</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="elementary.html">Elementary</a>
+  <a href="chapters.html">Chapters</a>
+  <a href="about.html">About Us</a>
+  <a href="mission.html">Mission</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="exec-board.html">Exec Board</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrapper">
+
+  <section class="page-hero" style="max-width:none; padding-left:48px; padding-right:48px;">
+    <div class="chapter-hero-badge"><span class="active-dot"></span>1 Active Chapter</div>
+    <h1 style="font-size:clamp(2.5rem,7vw,5rem); font-weight:900; letter-spacing:-.03em; margin-bottom:20px;">
+      Our <span style="color:var(--green-neon);">Chapters</span>
+    </h1>
+    <p style="max-width:560px; font-size:1.1rem; color:var(--grey-light); line-height:1.7;">
+      SY-STEM operates through locally run chapters, each headed by passionate student volunteers who bring our mission to life in their communities.
+    </p>
+  </section>
+
+  <!-- GRAFTON CHAPTER -->
+  <section>
+    <span class="section-tag reveal">Active Chapter</span>
+    <h2 class="section-title reveal">Grafton <span class="accent">(MA)</span></h2>
+
+    <div class="chapter-full-card reveal">
+      <div class="chapter-full-header">
+        <div class="chapter-big-badge">🏙️</div>
+        <div>
+          <div class="ch-sub">Chapter · Grafton, Massachusetts</div>
+          <h2>Grafton Chapter</h2>
+          <p>The founding chapter of SY-STEM — where our organization first came to life. The Grafton chapter serves K–6 students in the Greater Grafton area, running free after-school STEM labs and community events throughout the school year.</p>
+        </div>
+      </div>
+
+      <div class="chapter-stats">
+        <div class="chapter-stat">
+          <strong>K–6</strong>
+          <span>Grade Levels Served</span>
+        </div>
+        <div class="chapter-stat">
+          <strong>Free</strong>
+          <span>Cost to Attend</span>
+        </div>
+        <div class="chapter-stat">
+          <strong>MA</strong>
+          <span>State</span>
+        </div>
+        <div class="chapter-stat">
+          <strong>2024</strong>
+          <span>Founded</span>
+        </div>
+      </div>
+
+      <div class="chapter-body">
+        <span class="ch-section-label">About This Chapter</span>
+        <p>The Grafton chapter is led by a team of Grafton High School student volunteers trained in our SY-STEM lab curriculum. Sessions are held at accessible community locations and schools within Grafton and neighboring towns. Every session is free to attend, and no registration is required beyond expressing interest through our contact form.</p>
+
+        <span class="ch-section-label">Programs Offered</span>
+        <ul class="activity-list">
+          <li>🌱 Life Science Labs</li>
+          <li>🧪 Kitchen Chemistry</li>
+          <li>💧 States of Matter</li>
+          <li>🧲 Forces & Motion</li>
+          <li>💻 Intro to Coding</li>
+          <li>🏗️ Engineering Design</li>
+          <li>🌦️ Weather & Earth Science</li>
+        </ul>
+
+        <span class="ch-section-label">How to Attend</span>
+        <p>Reach out through the <a href="contact.html" style="color:var(--green-bright); text-decoration:none;">Contact Us</a> page or email us at studentyouthleadersforstem@gmail.com to be notified of upcoming sessions in Grafton. You can also follow us on Instagram for the latest updates.</p>
+
+        <div style="margin-top: 24px;">
+          <a href="contact.html" class="btn-primary">Get Session Updates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- START A CHAPTER -->
+  <section style="padding-top:0;">
+    <div class="apply-chapter-card reveal">
+      <div class="apply-text">
+        <h3>Start a Chapter in Your Town</h3>
+        <p>Is your community missing out on free, hands-on STEM programming? Apply to become a Chapter Head and bring SY-STEM to your neighborhood. We'll train you, support you, and provide the curriculum — you just need the passion.</p>
+        <div class="apply-btns">
+          <a href="contact.html" class="btn-primary">Apply as Chapter Head</a>
+          <a href="about.html" class="btn-outline">Learn More</a>
+        </div>
+      </div>
+      <div style="font-size: 5rem; opacity:.4; user-select:none;" aria-hidden="true">🗺️</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <span class="logo-text">SY-STEM</span>
+    <p>Student Youth Leaders for STEM — a non-profit making science accessible, exciting, and free for every student.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/studentyouthleadersforstem/" target="_blank">📸</a>
+      <a href="https://www.facebook.com/people/Student-Youth-Leaders-for-STEM/61586337903193/" target="_blank">👥</a>
+      <a href="mailto:studentyouthleadersforstem@gmail.com">✉️</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <a href="index.html">Home</a>
+    <a href="elementary.html">Elementary Labs</a>
+    <a href="about.html">About Us</a>
+    <a href="mission.html">Our Mission</a>
+    <a href="exec-board.html">Executive Board</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>studentyouthleadersforstem@gmail.com</p>
+    <p style="margin-top:8px;">+1 (508) 654-7978</p>
+    <p style="margin-top:8px;">Grafton, MA</p>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Student Youth Leaders for STEM · All rights reserved</div>
+
+<script src="main.js"></script>
+</body>
+</html>

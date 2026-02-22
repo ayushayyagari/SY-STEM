@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us | SY-STEM</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.contact-info-cards {
+  display: flex; flex-direction: column; gap: 16px;
+  margin-bottom: 36px;
+}
+.info-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 18px 22px;
+  backdrop-filter: blur(10px);
+  transition: border-color .25s;
+  text-decoration: none;
+}
+.info-card:hover { border-color: var(--card-border-h); }
+.info-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: rgba(46,204,110,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.info-card-text .info-label {
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  color: var(--grey-mid);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.info-card-text .info-value {
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* success message */
+.form-success {
+  display: none;
+  background: rgba(46,204,110,.1);
+  border: 1px solid rgba(46,204,110,.35);
+  border-radius: 10px;
+  padding: 24px 28px;
+  text-align: center;
+  margin-top: 20px;
+}
+.form-success.show { display: block; }
+.form-success p { font-size: .95rem; color: var(--green-bright); line-height: 1.65; }
+
+.radio-group {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin-top: 8px;
+}
+.radio-option {
+  position: relative;
+}
+.radio-option input { position: absolute; opacity: 0; width: 0; height: 0; }
+.radio-option label {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: .82rem;
+  font-family: var(--font-mono);
+  border: 1px solid var(--card-border);
+  color: var(--grey-light);
+  cursor: none;
+  transition: border-color .2s, color .2s, background .2s;
+  letter-spacing: .06em;
+}
+.radio-option input:checked + label {
+  border-color: var(--green-bright);
+  color: var(--green-bright);
+  background: rgba(46,204,110,.1);
+}
+
+.social-row {
+  display: flex; gap: 14px; flex-wrap: wrap;
+}
+.social-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--grey-light);
+  font-size: .85rem;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: border-color .2s, color .2s;
+}
+.social-btn:hover { border-color: var(--green-bright); color: var(--green-bright); }
+
+@media (max-width: 860px) {
+  .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<canvas id="canvas-bg"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html">SY-<span>STEM</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="elementary.html">Elementary</a></li>
+    <li><a href="chapters.html">Our Chapters</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="mission.html">Our Mission</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="exec-board.html">Exec Board</a></li>
+    <li><a href="contact.html" class="active nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="elementary.html">Elementary</a>
+  <a href="chapters.html">Chapters</a>
+  <a href="about.html">About Us</a>
+  <a href="mission.html">Mission</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="exec-board.html">Exec Board</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrapper">
+
+  <section class="page-hero" style="max-width:none; padding-left:48px; padding-right:48px;">
+    <span class="hero-tag">Get In Touch</span>
+    <h1 style="font-size:clamp(2.5rem,7vw,5rem); font-weight:900; letter-spacing:-.03em; margin-bottom:20px;">
+      Contact <span style="color:var(--green-neon);">Us</span>
+    </h1>
+    <p style="max-width:520px; font-size:1.1rem; color:var(--grey-light); line-height:1.7;">
+      Whether you want to attend a session, volunteer, start a chapter, or just ask a question — we'd love to hear from you.
+    </p>
+  </section>
+
+  <section>
+    <div class="contact-layout">
+
+      <!-- INFO SIDE -->
+      <div>
+        <span class="section-tag reveal">Direct Contact</span>
+        <h2 class="section-title reveal" style="margin-bottom:28px;">We're <span class="accent">Here</span></h2>
+
+        <div class="contact-info-cards">
+          <a href="mailto:studentyouthleadersforstem@gmail.com" class="info-card reveal">
+            <div class="info-icon">✉️</div>
+            <div class="info-card-text">
+              <div class="info-label">Email</div>
+              <div class="info-value">studentyouthleadersforstem@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+15086547978" class="info-card reveal">
+            <div class="info-icon">📞</div>
+            <div class="info-card-text">
+              <div class="info-label">Phone</div>
+              <div class="info-value">+1 (508) 654-7978</div>
+            </div>
+          </a>
+          <div class="info-card reveal" style="cursor:default;">
+            <div class="info-icon">📍</div>
+            <div class="info-card-text">
+              <div class="info-label">Location</div>
+              <div class="info-value">Grafton, Massachusetts, USA</div>
+            </div>
+          </div>
+        </div>
+
+        <span class="section-tag reveal" style="margin-top:20px;">Social Media</span>
+        <div class="social-row reveal">
+          <a href="https://www.instagram.com/studentyouthleadersforstem/" class="social-btn" target="_blank">
+            📸 Instagram
+          </a>
+          <a href="https://www.facebook.com/people/Student-Youth-Leaders-for-STEM/61586337903193/" class="social-btn" target="_blank">
+            👥 Facebook
+          </a>
+        </div>
+
+        <div class="card reveal" style="margin-top:36px; padding: 28px;">
+          <h4 style="font-size:.95rem; font-weight:700; color:var(--green-bright); margin-bottom:10px;">🙋 Want to Volunteer?</h4>
+          <p style="font-size:.88rem; color:var(--grey-light); line-height:1.65;">
+            Use the form to apply as a volunteer or Chapter Head. Include your name, school, grade level, and a brief note about why you want to get involved with SY-STEM.
+          </p>
+        </div>
+      </div>
+
+      <!-- FORM SIDE -->
+      <div>
+        <span class="section-tag reveal">Send a Message</span>
+        <h2 class="section-title reveal" style="margin-bottom:28px;">Reach <span class="accent">Out</span></h2>
+
+        <form class="contact-form reveal" id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label>I'm reaching out as a...</label>
+            <div class="radio-group">
+              <div class="radio-option">
+                <input type="radio" id="r1" name="role" value="student" />
+                <label for="r1">Student</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="r2" name="role" value="parent" />
+                <label for="r2">Parent</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="r3" name="role" value="volunteer" checked />
+                <label for="r3">Volunteer</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="r4" name="role" value="chapter-head" />
+                <label for="r4">Chapter Head</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" id="r5" name="role" value="other" />
+                <label for="r5">Other</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What's this about?" />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us a bit about yourself and what you're interested in..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%; cursor:none;">Send Message →</button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <p>✅ <strong>Message received!</strong><br>Thanks for reaching out. We typically reply within 1–2 business days.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <span class="logo-text">SY-STEM</span>
+    <p>Student Youth Leaders for STEM — a non-profit making science accessible, exciting, and free for every student.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/studentyouthleadersforstem/" target="_blank">📸</a>
+      <a href="https://www.facebook.com/people/Student-Youth-Leaders-for-STEM/61586337903193/" target="_blank">👥</a>
+      <a href="mailto:studentyouthleadersforstem@gmail.com">✉️</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <a href="index.html">Home</a>
+    <a href="elementary.html">Elementary Labs</a>
+    <a href="chapters.html">Our Chapters</a>
+    <a href="about.html">About Us</a>
+    <a href="mission.html">Our Mission</a>
+    <a href="exec-board.html">Executive Board</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>studentyouthleadersforstem@gmail.com</p>
+    <p style="margin-top:8px;">+1 (508) 654-7978</p>
+    <p style="margin-top:8px;">Grafton, MA</p>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Student Youth Leaders for STEM · All rights reserved</div>
+
+<script src="main.js"></script>
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('show');
+}
+</script>
+</body>
+</html>

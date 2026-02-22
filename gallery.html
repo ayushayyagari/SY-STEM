@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Session Gallery | SY-STEM</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 220px;
+  gap: 12px;
+}
+.gallery-item {
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  cursor: none;
+  transition: transform .3s, border-color .3s;
+}
+.gallery-item:hover { transform: scale(1.02); border-color: var(--card-border-h); z-index: 2; }
+.gallery-item.wide { grid-column: span 2; }
+.gallery-item.tall { grid-row: span 2; }
+.gallery-item-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(26,92,42,.6), rgba(13,43,21,.8));
+  backdrop-filter: blur(4px);
+}
+.gallery-item-inner .g-icon { font-size: 2.5rem; opacity: .6; }
+.gallery-item-inner .g-label {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  color: var(--grey-mid);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 12px;
+}
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10,31,16,.9) 100%);
+  display: flex; align-items: flex-end;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span {
+  font-size: .8rem;
+  font-family: var(--font-mono);
+  color: var(--green-bright);
+  letter-spacing: .1em;
+}
+
+.social-cta {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 48px 44px;
+  display: flex; gap: 40px; align-items: center; flex-wrap: wrap;
+  backdrop-filter: blur(12px);
+}
+.social-links {
+  display: flex; gap: 14px; flex-wrap: wrap; margin-top: 18px;
+}
+.social-link-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .2s, opacity .2s;
+}
+.social-link-btn:hover { transform: translateY(-2px); opacity: .9; }
+.social-link-btn.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; }
+.social-link-btn.facebook { background: #1877f2; color: white; }
+
+@media (max-width: 800px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item.wide { grid-column: span 1; }
+}
+@media (max-width: 500px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item.tall { grid-row: span 1; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<canvas id="canvas-bg"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html">SY-<span>STEM</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="elementary.html">Elementary</a></li>
+    <li><a href="chapters.html">Our Chapters</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="mission.html">Our Mission</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="exec-board.html">Exec Board</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="elementary.html">Elementary</a>
+  <a href="chapters.html">Chapters</a>
+  <a href="about.html">About Us</a>
+  <a href="mission.html">Mission</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="exec-board.html">Exec Board</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrapper">
+
+  <section class="page-hero" style="max-width:none; padding-left:48px; padding-right:48px;">
+    <span class="hero-tag">Moments in the Making</span>
+    <h1 style="font-size:clamp(2.5rem,7vw,5rem); font-weight:900; letter-spacing:-.03em; margin-bottom:20px;">
+      Session <span style="color:var(--green-neon);">Gallery</span>
+    </h1>
+    <p style="max-width:560px; font-size:1.1rem; color:var(--grey-light); line-height:1.7;">
+      A glimpse into what SY-STEM sessions look like — curious students, messy experiments, and a whole lot of discovery.
+    </p>
+  </section>
+
+  <!-- GALLERY GRID -->
+  <section>
+    <div class="gallery-grid reveal">
+
+      <div class="gallery-item wide">
+        <img
+          src="https://lh3.googleusercontent.com/sitesv/APaQ0SQib0eGGMBLG8JR-ayivm6rvnXvP8DFB1EEtKe7x5V3rmz0SJ0z5ZcB4NqQmPP1UzLFFDdmsg72miqKF4SbU6jLjUCxR5NhG5Pu9qo5pa0U7utDfkUCv7laXhza3Pw7Xs6XvJxnhYoHZnEfBq3US9olbbtP4pT3c_oGCb0L9wSViwP6_jhRAOsxj0vjbJdW-QFMyioCCRtf6C0ceu0Gy-5GXR8ZOUC05qPeoi0=w1280"
+          alt="SY-STEM Session"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="gallery-item-inner" style="display:none;">
+          <span class="g-icon">🧪</span>
+          <span class="g-label">Lab Session · Grafton Chapter</span>
+        </div>
+        <div class="gallery-overlay"><span>Lab Session · Grafton, MA</span></div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-item-inner">
+          <span class="g-icon">🔬</span>
+          <span class="g-label">Science Experiment</span>
+        </div>
+      </div>
+
+      <div class="gallery-item tall">
+        <img
+          src="https://lh3.googleusercontent.com/sitesv/APaQ0SRH5TqqcKCbxAmDMKuz5ub1dlCuWnSR0wcJ841WCQ5pyBXHUgsC-aC7ejzWAMdRusi-ET8d2F16VYjr-FfXsJV_iUc2sMGsszmGQoJuu8eUPJbhlW07ipsFZBsCLvf6BmWpYVchcMRfB_R3wC2u1FQY17XxmWSzfpwwx2yLzFw7RXuZ9DVEcDfR=w16383"
+          alt="SY-STEM Logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          style="object-fit:contain; background: var(--green-deep);"
+        />
+        <div class="gallery-item-inner" style="display:none;">
+          <span class="g-icon">🌱</span>
+          <span class="g-label">SY-STEM Identity</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-item-inner">
+          <span class="g-icon">🏗️</span>
+          <span class="g-label">Engineering Challenge</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-item-inner">
+          <span class="g-icon">👩‍🔬</span>
+          <span class="g-label">Student Volunteers</span>
+        </div>
+      </div>
+
+      <div class="gallery-item wide">
+        <div class="gallery-item-inner">
+          <span class="g-icon">🧬</span>
+          <span class="g-label">Community Event · Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-item-inner">
+          <span class="g-icon">💻</span>
+          <span class="g-label">Coding Lab</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOCIAL FOLLOW -->
+  <section style="padding-top:0;">
+    <div class="social-cta reveal">
+      <div style="flex:1;">
+        <span class="section-tag" style="margin-bottom:8px;">Follow Along</span>
+        <h3 style="font-size:1.4rem; font-weight:800; margin-bottom:10px;">See Sessions in Real Time</h3>
+        <p style="font-size:.92rem; color:var(--grey-light); line-height:1.65; max-width:420px;">
+          Our most up-to-date session photos and announcements are posted on our Instagram and Facebook pages. Follow us to see what we've been building.
+        </p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/studentyouthleadersforstem/" class="social-link-btn instagram" target="_blank">📸 Instagram</a>
+          <a href="https://www.facebook.com/people/Student-Youth-Leaders-for-STEM/61586337903193/" class="social-link-btn facebook" target="_blank">👥 Facebook</a>
+        </div>
+      </div>
+      <div style="font-size:5rem; opacity:.3; user-select:none;" aria-hidden="true">📷</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <span class="logo-text">SY-STEM</span>
+    <p>Student Youth Leaders for STEM — a non-profit making science accessible, exciting, and free for every student.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/studentyouthleadersforstem/" target="_blank">📸</a>
+      <a href="https://www.facebook.com/people/Student-Youth-Leaders-for-STEM/61586337903193/" target="_blank">👥</a>
+      <a href="mailto:studentyouthleadersforstem@gmail.com">✉️</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <a href="index.html">Home</a>
+    <a href="elementary.html">Elementary Labs</a>
+    <a href="chapters.html">Our Chapters</a>
+    <a href="about.html">About Us</a>
+    <a href="mission.html">Our Mission</a>
+    <a href="exec-board.html">Executive Board</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>studentyouthleadersforstem@gmail.com</p>
+    <p style="margin-top:8px;">+1 (508) 654-7978</p>
+    <p style="margin-top:8px;">Grafton, MA</p>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Student Youth Leaders for STEM · All rights reserved</div>
+
+<script src="main.js"></script>
+</body>
+</html>

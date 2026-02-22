@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Us | SY-STEM</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.about-text p {
+  font-size: 1rem;
+  color: var(--grey-light);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+.about-text p strong { color: var(--green-bright); font-weight: 600; }
+
+.values-row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.value-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 22px 24px;
+  backdrop-filter: blur(12px);
+  transition: border-color .25s, transform .2s;
+}
+.value-item:hover { border-color: var(--card-border-h); transform: translateX(4px); }
+.value-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(46,204,110,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.value-item h4 { font-size: .95rem; font-weight: 700; color: var(--green-bright); margin-bottom: 4px; }
+.value-item p { font-size: .85rem; color: var(--grey-light); line-height: 1.6; }
+
+.story-line {
+  font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--white);
+  max-width: 780px;
+  margin: 40px auto;
+  text-align: center;
+}
+.story-line .hl { color: var(--green-neon); }
+
+@media (max-width: 800px) {
+  .about-split { grid-template-columns: 1fr; gap: 40px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<canvas id="canvas-bg"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html">SY-<span>STEM</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="elementary.html">Elementary</a></li>
+    <li><a href="chapters.html">Our Chapters</a></li>
+    <li><a href="about.html" class="active">About Us</a></li>
+    <li><a href="mission.html">Our Mission</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="exec-board.html">Exec Board</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="elementary.html">Elementary</a>
+  <a href="chapters.html">Chapters</a>
+  <a href="about.html">About Us</a>
+  <a href="mission.html">Mission</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="exec-board.html">Exec Board</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- PAGE HERO -->
+  <section class="page-hero" style="max-width:none; padding-left:48px; padding-right:48px;">
+    <span class="hero-tag">Our Story</span>
+    <h1 style="font-size:clamp(2.5rem,7vw,5rem); font-weight:900; letter-spacing:-.03em; margin-bottom:20px;">
+      About <span style="color:var(--green-neon);">SY-STEM</span>
+    </h1>
+    <p style="max-width:560px; font-size:1.1rem; color:var(--grey-light); line-height:1.7;">
+      A student-led non-profit on a mission to make STEM irresistible for the next generation.
+    </p>
+  </section>
+
+  <!-- STORY QUOTE -->
+  <section style="padding-top:0; max-width:1000px; margin:0 auto;">
+    <div class="divider reveal"></div>
+    <div class="story-line reveal">
+      "Four students. One belief: <span class="hl">curiosity is a right, not a privilege.</span>"
+    </div>
+    <div class="divider reveal"></div>
+  </section>
+
+  <!-- ABOUT CONTENT -->
+  <section>
+    <div class="about-split">
+      <div class="about-text">
+        <span class="section-tag reveal">Who We Are</span>
+        <h2 class="section-title reveal">More Than an <span class="accent">After-School Program</span></h2>
+
+        <div class="reveal">
+          <p><strong>Student Youth Leaders for STEM (SY-STEM)</strong> is a non-profit organization dedicated to assisting students' learning and sparking a genuine interest in STEM subjects — Science, Technology, Engineering, and Mathematics.</p>
+          <p>We were founded by four high school students from Grafton, Massachusetts who grew up feeling frustrated by the disconnect between how STEM subjects were taught and how exciting they knew science could actually be.</p>
+          <p>Rather than sit back and accept the status quo, they built SY-STEM — a volunteer-driven organization that delivers <strong>hands-on labs</strong>, <strong>community events</strong>, and <strong>peer tutoring groups</strong> that make learning feel less like a chore and more like entertainment.</p>
+          <p>Every session we run is free to attend, every volunteer gives their time selflessly, and every child who walks into one of our labs leaves a little more curious than they arrived.</p>
+        </div>
+
+        <div style="margin-top: 32px;" class="reveal">
+          <a href="mission.html" class="btn-primary">Our Mission</a>
+          <a href="exec-board.html" class="btn-outline" style="margin-left:14px;">Meet the Board</a>
+        </div>
+      </div>
+
+      <div class="values-row">
+        <span class="section-tag reveal">Core Values</span>
+
+        <div class="value-item reveal">
+          <div class="value-icon">🧠</div>
+          <div>
+            <h4>Curiosity First</h4>
+            <p>Every program we design starts with one question: what would make a kid want to come back? We lead with wonder.</p>
+          </div>
+        </div>
+        <div class="value-item reveal">
+          <div class="value-icon">🤝</div>
+          <div>
+            <h4>Peer-Led Learning</h4>
+            <p>Students learn best from other students. Our volunteer leaders are close in age to participants — making concepts feel reachable.</p>
+          </div>
+        </div>
+        <div class="value-item reveal">
+          <div class="value-icon">🆓</div>
+          <div>
+            <h4>Always Free</h4>
+            <p>Access to quality STEM enrichment should never depend on financial background. Every single program we offer is free.</p>
+          </div>
+        </div>
+        <div class="value-item reveal">
+          <div class="value-icon">🌍</div>
+          <div>
+            <h4>Community-Rooted</h4>
+            <p>We build chapters in local communities so that students have access to STEM enrichment close to home, not just in big cities.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:0;">
+    <div class="card reveal" style="text-align:center; padding: 56px 32px;">
+      <h3 style="font-size:1.5rem; font-weight:800; margin-bottom:12px;">Ready to get involved?</h3>
+      <p style="color:var(--grey-light); margin-bottom:28px; max-width:420px; margin-left:auto; margin-right:auto;">Whether you're a student wanting to volunteer, a parent interested in enrolling your child, or a community partner — we'd love to hear from you.</p>
+      <a href="contact.html" class="btn-primary">Get in Touch</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <span class="logo-text">SY-STEM</span>
+    <p>Student Youth Leaders for STEM — a non-profit making science accessible, exciting, and free for every student.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/studentyouthleadersforstem/" target="_blank">📸</a>
+      <a href="https://www.facebook.com/people/Student-Youth-Leaders-for-STEM/61586337903193/" target="_blank">👥</a>
+      <a href="mailto:studentyouthleadersforstem@gmail.com">✉️</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <a href="index.html">Home</a>
+    <a href="elementary.html">Elementary Labs</a>
+    <a href="chapters.html">Our Chapters</a>
+    <a href="mission.html">Our Mission</a>
+    <a href="exec-board.html">Executive Board</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>studentyouthleadersforstem@gmail.com</p>
+    <p style="margin-top:8px;">+1 (508) 654-7978</p>
+    <p style="margin-top:8px;">Grafton, MA</p>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Student Youth Leaders for STEM · All rights reserved</div>
+
+<script src="main.js"></script>
+</body>
+</html>

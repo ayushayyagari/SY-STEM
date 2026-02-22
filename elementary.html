@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elementary Labs | SY-STEM</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+.age-tag {
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(46,204,110,.12);
+  border: 1px solid rgba(46,204,110,.25);
+  color: var(--green-bright);
+  letter-spacing: .1em;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.coming-soon-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: .6rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: rgba(255,193,7,.1);
+  border: 1px solid rgba(255,193,7,.3);
+  color: #ffc107;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.note-box {
+  background: rgba(57,255,143,.06);
+  border: 1px solid rgba(57,255,143,.2);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 48px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.note-box .note-icon { font-size: 1.4rem; flex-shrink:0; margin-top: 2px; }
+.note-box p { font-size: .9rem; color: var(--grey-light); line-height: 1.65; }
+.note-box p strong { color: var(--green-bright); }
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<canvas id="canvas-bg"></canvas>
+
+<nav>
+  <a class="nav-logo" href="index.html">SY-<span>STEM</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="elementary.html" class="active">Elementary</a></li>
+    <li><a href="chapters.html">Our Chapters</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="mission.html">Our Mission</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="exec-board.html">Exec Board</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="elementary.html">Elementary</a>
+  <a href="chapters.html">Chapters</a>
+  <a href="about.html">About Us</a>
+  <a href="mission.html">Mission</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="exec-board.html">Exec Board</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrapper">
+
+  <section class="page-hero" style="max-width:none; padding-left:48px; padding-right:48px;">
+    <span class="hero-tag">Grades K–6</span>
+    <h1 style="font-size:clamp(2.5rem,7vw,5rem); font-weight:900; letter-spacing:-.03em; margin-bottom:20px;">
+      <span style="color:var(--green-neon);">Elementary</span> Labs
+    </h1>
+    <p style="max-width:580px; font-size:1.1rem; color:var(--grey-light); line-height:1.7;">
+      Our original programming — hands-on STEM labs designed for elementary school students who are just beginning to discover how incredible science can be.
+    </p>
+  </section>
+
+  <section>
+    <div class="note-box reveal">
+      <span class="note-icon">📌</span>
+      <p><strong>Looking for our old homepage?</strong> This is it — our Elementary page houses all of the original SY-STEM content. We expanded beyond K–6, but the heart of our mission lives right here: making science click for young students.</p>
+    </div>
+
+    <span class="section-tag reveal">What We Teach</span>
+    <h2 class="section-title reveal">Our <span class="accent">Lab Curriculum</span></h2>
+    <p class="section-sub reveal">Each lab is a standalone, self-contained session led by trained student volunteers. No prior knowledge needed — just curiosity.</p>
+
+    <div class="lab-grid">
+
+      <div class="lab-card reveal">
+        <div class="lab-card-header">
+          <div class="lab-icon">🌱</div>
+          <div>
+            <h3>The Life Science Lab</h3>
+            <span class="age-tag">Grades K–2</span>
+          </div>
+        </div>
+        <div class="lab-card-body">
+          Students explore the basics of living things — plants, animals, and ecosystems — through observations, terrariums, and guided discovery activities. A perfect entry point into biology for young minds.
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <div class="lab-card-header">
+          <div class="lab-icon">🧲</div>
+          <div>
+            <h3>Forces & Motion Lab</h3>
+            <span class="age-tag">Grades 1–3</span>
+          </div>
+        </div>
+        <div class="lab-card-body">
+          Ramps, balls, magnets, and springs — students experiment with push, pull, gravity, and magnetic force. They build their own simple machines and see Newton's laws in action without knowing his name yet.
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <div class="lab-card-header">
+          <div class="lab-icon">💧</div>
+          <div>
+            <h3>States of Matter Lab</h3>
+            <span class="age-tag">Grades 2–4</span>
+          </div>
+        </div>
+        <div class="lab-card-body">
+          Solids, liquids, gases — and some surprising in-betweens. Students make slime, watch ice melt, blow up balloons with baking soda and vinegar, and develop intuitive chemistry knowledge long before the textbook arrives.
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <div class="lab-card-header">
+          <div class="lab-icon">🌦️</div>
+          <div>
+            <h3>Weather & Earth Science Lab</h3>
+            <span class="age-tag">Grades 2–5</span>
+          </div>
+        </div>
+        <div class="lab-card-body">
+          Students build a rain gauge, create cloud-in-a-jar models, and chart temperature data. Earth science comes alive when students are the meteorologists calling the forecast.
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <div class="lab-card-header">
+          <div class="lab-icon">💻</div>
+          <div>
+            <h3>Intro to Coding Lab</h3>
+            <span class="age-tag">Grades 3–6</span>
+          </div>
+        </div>
+        <div class="lab-card-body">
+          Using block-based coding tools (like Scratch), students learn to think computationally and build their first programs. Logic, sequence, loops — all introduced through games and puzzles kids already love.
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <div class="lab-card-header">
+          <div class="lab-icon">🏗️</div>
+          <div>
+            <h3>Engineering Design Lab</h3>
+            <span class="age-tag">Grades 4–6</span>
+          </div>
+        </div>
+        <div class="lab-card-body">
+          The design process in action: students are given a challenge (build a bridge, protect an egg, design a parachute), limited materials, and 30 minutes. The result? Creativity, collaboration, and a whole lot of laughing.
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <div class="lab-card-header">
+          <div class="lab-icon">🧪</div>
+          <div>
+            <h3>Kitchen Chemistry Lab</h3>
+            <span class="age-tag">Grades 3–6</span>
+          </div>
+        </div>
+        <div class="lab-card-body">
+          Acids, bases, indicators — all explored with everyday kitchen ingredients. Cabbage juice pH tests, elephant toothpaste, and oobleck make this the most-requested session among returning students.
+        </div>
+      </div>
+
+      <div class="lab-card reveal">
+        <div class="lab-card-header">
+          <div class="lab-icon">🤖</div>
+          <div>
+            <h3>Robotics Intro Lab</h3>
+            <span class="age-tag">Grades 5–6</span>
+            <span class="coming-soon-badge">Coming Soon</span>
+          </div>
+        </div>
+        <div class="lab-card-body">
+          Students will assemble and program simple robots to complete obstacle courses and challenges. This upcoming lab is being developed in partnership with local high school engineering clubs.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW TO ATTEND -->
+  <section style="padding-top:0;">
+    <span class="section-tag reveal">Attend a Session</span>
+    <h2 class="section-title reveal">How to <span class="accent">Join a Lab</span></h2>
+
+    <div class="pillar-grid reveal">
+      <div class="pillar">
+        <span class="pillar-number">01</span>
+        <span class="pillar-icon">📍</span>
+        <h3>Find Your Chapter</h3>
+        <p>Labs are run locally by SY-STEM chapters. Our first active chapter is in Grafton, MA. Check the chapters page to find a session near you.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-number">02</span>
+        <span class="pillar-icon">📅</span>
+        <h3>Check the Schedule</h3>
+        <p>Each chapter posts its own schedule. Reach out to your local chapter head or contact us directly to get notified of upcoming sessions.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-number">03</span>
+        <span class="pillar-icon">🆓</span>
+        <h3>Show Up — It's Free</h3>
+        <p>All SY-STEM sessions are completely free of charge. No registration fee, no equipment cost. Just bring your curiosity.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="footer-brand">
+    <span class="logo-text">SY-STEM</span>
+    <p>Student Youth Leaders for STEM — a non-profit making science accessible, exciting, and free for every student.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/studentyouthleadersforstem/" target="_blank">📸</a>
+      <a href="https://www.facebook.com/people/Student-Youth-Leaders-for-STEM/61586337903193/" target="_blank">👥</a>
+      <a href="mailto:studentyouthleadersforstem@gmail.com">✉️</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <a href="index.html">Home</a>
+    <a href="chapters.html">Our Chapters</a>
+    <a href="about.html">About Us</a>
+    <a href="mission.html">Our Mission</a>
+    <a href="exec-board.html">Executive Board</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>studentyouthleadersforstem@gmail.com</p>
+    <p style="margin-top:8px;">+1 (508) 654-7978</p>
+    <p style="margin-top:8px;">Grafton, MA</p>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Student Youth Leaders for STEM · All rights reserved</div>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SY-STEM | Student Youth Leaders for STEM</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+/* ── Hero typewriter ── */
+.typewriter-line {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid var(--green-neon);
+  animation: typing 2.2s steps(14,end) .3s both, blink .75s step-end infinite;
+  max-width: 100%;
+}
+@keyframes typing { from { width: 0 } to { width: 100% } }
+@keyframes blink { 0%,100% { border-color: var(--green-neon) } 50% { border-color: transparent } }
+
+.hero-scroll-hint {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  color: var(--grey-mid);
+  letter-spacing: .2em;
+  animation: bounce 1.8s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0) } 50% { transform: translateX(-50%) translateY(6px) } }
+.scroll-arrow { font-size: .9rem; color: var(--green-bright); }
+
+/* Hero STEM icons floating */
+.float-icons {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.float-icon {
+  position: absolute;
+  font-size: 1.4rem;
+  opacity: .07;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) rotate(0deg); opacity: .05; }
+  50%  { opacity: .12; }
+  100% { transform: translateY(-80px) rotate(20deg); opacity: 0; }
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.split-layout .text-side {}
+.split-layout .visual-side {
+  position: relative;
+}
+.big-word {
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: 900;
+  color: rgba(46,204,110,.06);
+  line-height: 1;
+  letter-spacing: -.05em;
+  user-select: none;
+  position: absolute;
+  top: 0; right: 0;
+}
+
+.mission-strip {
+  background: linear-gradient(90deg, var(--green-mid), var(--green-deep));
+  padding: 48px 60px;
+  border-radius: 12px;
+  border: 1px solid var(--green-bright);
+  position: relative;
+  overflow: hidden;
+}
+.mission-strip::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--green-neon);
+}
+.mission-strip p {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--white);
+  max-width: 700px;
+}
+.mission-strip .mission-strip-title {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--green-neon);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 800px) {
+  .split-layout { grid-template-columns: 1fr; gap: 0; }
+  .split-layout .visual-side { display: none; }
+  .mission-strip { padding: 32px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<canvas id="canvas-bg"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="index.html">SY-<span>STEM</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="elementary.html">Elementary</a></li>
+    <li><a href="chapters.html">Our Chapters</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="mission.html">Our Mission</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="exec-board.html">Exec Board</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="elementary.html">Elementary</a>
+  <a href="chapters.html">Chapters</a>
+  <a href="about.html">About Us</a>
+  <a href="mission.html">Mission</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="exec-board.html">Exec Board</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- HERO -->
+  <section class="hero" style="max-width:none; padding-left:48px; padding-right:48px;">
+    <div class="float-icons" aria-hidden="true">
+      <span class="float-icon" style="left:8%; top:75%; animation-duration:9s; animation-delay:0s;">⚗️</span>
+      <span class="float-icon" style="left:22%; top:80%; animation-duration:11s; animation-delay:2s;">🔬</span>
+      <span class="float-icon" style="left:60%; top:78%; animation-duration:8s; animation-delay:1s;">🧬</span>
+      <span class="float-icon" style="left:80%; top:82%; animation-duration:12s; animation-delay:3s;">💡</span>
+      <span class="float-icon" style="left:44%; top:85%; animation-duration:10s; animation-delay:.5s;">🔭</span>
+      <span class="float-icon" style="left:92%; top:76%; animation-duration:9.5s; animation-delay:1.5s;">⚡</span>
+    </div>
+
+    <span class="hero-tag">Non-Profit · STEM Education · Grafton, MA</span>
+
+    <h1>
+      <span class="typewriter-line">WHAT IS SY-STEM?</span>
+    </h1>
+
+    <p>Student Youth Leaders for STEM is a non-profit organization dedicated to assisting students' learning, and sparking interest in STEM subjects through labs, events, and tutoring groups.</p>
+
+    <div class="hero-buttons">
+      <a href="elementary.html" class="btn-primary">Our Labs</a>
+      <a href="about.html" class="btn-outline">About Us</a>
+      <a href="mission.html" class="btn-outline">Our Mission</a>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>scroll</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </section>
+
+  <!-- MISSION STRIP -->
+  <section style="padding-top:0;">
+    <div class="mission-strip reveal">
+      <div class="mission-strip-title">Our Promise</div>
+      <p>"Helping learning feel less like a chore and more like entertainment — through hands-on labs, interactive events, and community-driven tutoring."</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section>
+    <div class="stats-bar reveal">
+      <div class="stat-item">
+        <span class="stat-number" data-count="1" data-suffix="+">1+</span>
+        <span class="stat-label">Active Chapters</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="4" data-suffix="">4</span>
+        <span class="stat-label">Co-Founders</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="100" data-suffix="%">100%</span>
+        <span class="stat-label">Volunteer-Run</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="0" data-suffix="$">$0</span>
+        <span class="stat-label">Cost to Attend</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section>
+    <div class="split-layout">
+      <div class="text-side">
+        <span class="section-tag reveal">What We Do</span>
+        <h2 class="section-title reveal">Making STEM <span class="accent">Click</span></h2>
+        <p class="section-sub reveal">We break the mold of traditional after-school programs by creating immersive, hands-on learning experiences that make complex STEM concepts feel like play.</p>
+
+        <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="card reveal">
+            <div style="font-size:1.6rem; margin-bottom:12px;">🧪</div>
+            <h3 style="font-size:.95rem; font-weight:700; margin-bottom:8px; color:var(--green-bright);">Labs</h3>
+            <p style="font-size:.85rem; color:var(--grey-light); line-height:1.6;">Hands-on experiments that bring textbook concepts to life in our guided science sessions.</p>
+          </div>
+          <div class="card reveal">
+            <div style="font-size:1.6rem; margin-bottom:12px;">📅</div>
+            <h3 style="font-size:.95rem; font-weight:700; margin-bottom:8px; color:var(--green-bright);">Events</h3>
+            <p style="font-size:.85rem; color:var(--grey-light); line-height:1.6;">Community gatherings, STEM fairs, and interactive workshops for students of all ages.</p>
+          </div>
+          <div class="card reveal">
+            <div style="font-size:1.6rem; margin-bottom:12px;">👥</div>
+            <h3 style="font-size:.95rem; font-weight:700; margin-bottom:8px; color:var(--green-bright);">Tutoring</h3>
+            <p style="font-size:.85rem; color:var(--grey-light); line-height:1.6;">Small-group tutoring sessions led by passionate high-school student leaders.</p>
+          </div>
+          <div class="card reveal">
+            <div style="font-size:1.6rem; margin-bottom:12px;">🌱</div>
+            <h3 style="font-size:.95rem; font-weight:700; margin-bottom:8px; color:var(--green-bright);">Chapters</h3>
+            <p style="font-size:.85rem; color:var(--grey-light); line-height:1.6;">Locally-run chapters bringing SY-STEM's mission to neighborhoods across the country.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-side" aria-hidden="true">
+        <div class="big-word" style="position:relative; text-align:right;">STEM</div>
+        <svg width="380" height="380" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.55;">
+          <circle cx="190" cy="190" r="100" stroke="rgba(46,204,110,.2)" stroke-width="1.5"/>
+          <circle cx="190" cy="190" r="60" stroke="rgba(46,204,110,.15)" stroke-width="1"/>
+          <circle cx="190" cy="190" r="140" stroke="rgba(46,204,110,.1)" stroke-width="1" stroke-dasharray="6 8"/>
+          <circle cx="190" cy="90" r="16" fill="rgba(46,204,110,.25)" stroke="rgba(46,204,110,.7)" stroke-width="1.5"/>
+          <circle cx="290" cy="190" r="12" fill="rgba(46,204,110,.2)" stroke="rgba(46,204,110,.6)" stroke-width="1.5"/>
+          <circle cx="190" cy="290" r="14" fill="rgba(46,204,110,.2)" stroke="rgba(46,204,110,.6)" stroke-width="1.5"/>
+          <circle cx="90" cy="190" r="10" fill="rgba(46,204,110,.2)" stroke="rgba(46,204,110,.5)" stroke-width="1.5"/>
+          <circle cx="270" cy="110" r="9" fill="rgba(57,255,143,.2)" stroke="rgba(57,255,143,.6)" stroke-width="1"/>
+          <circle cx="110" cy="270" r="9" fill="rgba(57,255,143,.2)" stroke="rgba(57,255,143,.6)" stroke-width="1"/>
+          <circle cx="270" cy="270" r="9" fill="rgba(57,255,143,.2)" stroke="rgba(57,255,143,.6)" stroke-width="1"/>
+          <circle cx="110" cy="110" r="9" fill="rgba(57,255,143,.2)" stroke="rgba(57,255,143,.6)" stroke-width="1"/>
+          <line x1="190" y1="90" x2="190" y2="290" stroke="rgba(46,204,110,.1)" stroke-width="1"/>
+          <line x1="90" y1="190" x2="290" y2="190" stroke="rgba(46,204,110,.1)" stroke-width="1"/>
+          <circle cx="190" cy="190" r="6" fill="rgba(57,255,143,.8)"/>
+          <text x="190" y="185" text-anchor="middle" font-family="Space Mono" font-size="8" fill="rgba(57,255,143,.9)" dy="4">STEM</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section>
+    <span class="section-tag reveal">Meet the Team</span>
+    <h2 class="section-title reveal">Meet Our <span class="accent">Founders</span></h2>
+    <p class="section-sub reveal">Four students who decided curiosity shouldn't be a privilege.</p>
+
+    <div class="founder-grid">
+
+      <div class="founder-card reveal">
+        <div class="founder-img-wrap">
+          <img
+            src="https://lh3.googleusercontent.com/sitesv/APaQ0ST_-pqsgIU8YyEAtjm_794dnb6ASHFsEjepIUES9GwHkiTcLR7GUtCIzmQpEDfIEnM5TYgnCgVN_9flunKYdt6yddTiVB-rTY-Gag31XiVOkKKG-zfar55XN6Rua3kXfaCbW5gTnGEYcI0En4nOq3o21XlN-WmExecyroGBfgX0onbIlrw8smjlp_ORSYOjQ4Yf-wJ83OCmN46RgAz4IqXwt9Fa8icIKLGZjEc=w1280"
+            alt="Ishaan Pradhan"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="founder-img-placeholder" style="display:none;">IP</div>
+        </div>
+        <div class="founder-body">
+          <h3>Ishaan Pradhan</h3>
+          <div class="role">Co-Founder</div>
+          <blockquote>"I've always thought of myself as lucky for being curious about the sciences. More people deserve the joy of feeling curious, and SY-STEM is my way of helping them."</blockquote>
+        </div>
+      </div>
+
+      <div class="founder-card reveal">
+        <div class="founder-img-wrap">
+          <img
+            src="https://lh3.googleusercontent.com/sitesv/APaQ0STUVIJqGZnYGKp_qIzTsB_A2cKSESRLddpQHVVaDbYd2qOoT-7ofex-swAB9G5Tdpa1HaER46hQsKoFaJeDY1NhPfAqn2e1PxwwrIcAfFAp2SZyW9XRdZEBR2I8q1z14quDAV2VEAbTqsm645xrrUAK6rYtbGDHTMPl1WqNNeuo8BFhXMwfJ_T3He1iOFbiFCkR-ay_lUugtLOCnbj_4Xyldsth9iVx60eX=w1280"
+            alt="Ayush Ayyagari"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="founder-img-placeholder" style="display:none;">AA</div>
+        </div>
+        <div class="founder-body">
+          <h3>Ayush Ayyagari</h3>
+          <div class="role">Co-Founder</div>
+          <blockquote>"SY-STEM is my way of sharing the love for learning I've always carried. Too many bright minds are stifled by the fact that their education is boring. I want to change that."</blockquote>
+        </div>
+      </div>
+
+      <div class="founder-card reveal">
+        <div class="founder-img-wrap">
+          <img
+            src="https://lh3.googleusercontent.com/sitesv/APaQ0SQtnOHG032NRjim5BZCPHELu2AMO3Nci4UeK3C7nazYPtjFnvLRlATEwXGBYx9mFjwS-MnB_WiUUxtrHP0X7d0ged4KU211o9QWhHd45l2d_cYmmGT58-feXfbhDDkorczmK-405t2O-fLaLjc5eQbUlNjeNKdF-9FwtQ08_vn7u0BpOUcUqMc_hik=w1280"
+            alt="Tanmay Jain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="founder-img-placeholder" style="display:none;">TJ</div>
+        </div>
+        <div class="founder-body">
+          <h3>Tanmay Jain</h3>
+          <div class="role">Co-Founder</div>
+          <blockquote>"My parents always stuck me in an after-school program that just had me sitting around doing nothing. SY-STEM is everything I would have wanted in an after-school program."</blockquote>
+        </div>
+      </div>
+
+      <div class="founder-card reveal">
+        <div class="founder-img-wrap">
+          <img
+            src="https://lh3.googleusercontent.com/sitesv/APaQ0SRPqW37WQPhiTwkK8OJmuL8DPA3eCn3Gyaq9VM_rwMz8rP3b2x4TIZwUx4ZK2BJU7Uurq4Yo6Vg0Of4PDvN4LbQSSHKup-A9-5IL12MuA3HOJBAdMs70j8HDrjgNVsHfj7f4qlYG2CU7xHrBm-ND9TUUDrruX-sRhRMZws8Xxe9ixL9aOrhjRZGwypdkFHEN2sKw3WWYAtUpq_eVeUwyH8UdCr5hgom3vlio0s=w1280"
+            alt="Om Anish Kadiyam"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="founder-img-placeholder" style="display:none;">OK</div>
+        </div>
+        <div class="founder-body">
+          <h3>Om Anish Kadiyam</h3>
+          <div class="role">Co-Founder</div>
+          <blockquote>"The way I was taught never sat right with me. Listening to someone ramble on... I wanted to learn by doing. SY-STEM is my answer for kids like me."</blockquote>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top: 0;">
+    <div class="mission-strip reveal" style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:24px;">
+      <div class="mission-strip-title">Want to Join Our Mission?</div>
+      <p style="max-width:500px; font-size:1.05rem; color:var(--grey-light); margin:0;">Click the button below to apply as a volunteer or Chapter Head and help us bring STEM to life for young learners.</p>
+      <a href="contact.html" class="btn-primary" style="margin-top:4px;">Apply Now</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="logo-text">SY-STEM</span>
+    <p>Student Youth Leaders for STEM — a non-profit making science accessible, exciting, and free for every student.</p>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/studentyouthleadersforstem/" target="_blank" title="Instagram">📸</a>
+      <a href="https://www.facebook.com/people/Student-Youth-Leaders-for-STEM/61586337903193/" target="_blank" title="Facebook">👥</a>
+      <a href="mailto:studentyouthleadersforstem@gmail.com" title="Email">✉️</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <a href="index.html">Home</a>
+    <a href="elementary.html">Elementary Labs</a>
+    <a href="chapters.html">Our Chapters</a>
+    <a href="about.html">About Us</a>
+    <a href="mission.html">Our Mission</a>
+    <a href="exec-board.html">Executive Board</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contact</h4>
+    <p>studentyouthleadersforstem@gmail.com</p>
+    <p style="margin-top:8px;">+1 (508) 654-7978</p>
+    <p style="margin-top:8px;">Grafton, MA</p>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Student Youth Leaders for STEM · All rights reserved</div>
+
+<script src="main.js"></script>
+</body>
+</html>
